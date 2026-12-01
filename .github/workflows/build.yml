@@ -30,22 +30,22 @@ jobs:
           echo "branch=$(echo $PR | jq -r '.ref')" >> $GITHUB_OUTPUT
           echo "sha=$(echo $PR | jq -r '.sha')" >> $GITHUB_OUTPUT
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ steps.get_branch.outputs.branch }}
           fetch-depth: 0
         continue-on-error: true
       - name: Fallback checkout if branch not found
         if: failure()
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.ref || 'main' }}
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: '20.x'
+          node-version: '26.x'
       - name: CI Cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         id: node_modules_cache_id
         env:
           cache-name: cache-node-modules
@@ -76,7 +76,7 @@ jobs:
       - name: Zip artifact for upload
         run: cd ./.output/public && zip ../../dist.zip . -r
       - name: Archive Production Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.get_branch.outputs.sha }}-${{ github.run_id }}
           path: dist.zip
@@ -90,7 +90,7 @@ jobs:
           echo "::add-mask::$OIDC_TOKEN"
           echo "token=$OIDC_TOKEN" >> "$GITHUB_OUTPUT"
       - name: Webhook
-        uses: diverta/workflow-webhook@v3
+        uses: diverta/workflow-webhook@v3.0.7
         with:
           webhook_url: "https://dev-nuxt-auth.a.kuroco.app/direct/menu/github/"
           webhook_auth_type: bearer
@@ -104,13 +104,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: '20.x'
+          node-version: '26.x'
       - name: CI Cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         id: node_modules_cache_id
         env:
           cache-name: cache-node-modules
@@ -141,7 +141,7 @@ jobs:
       - name: Zip artifact for upload
         run: cd ./.output/public && zip ../../dist.zip . -r
       - name: Archive Production Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ github.sha }}-${{ github.run_id }}
           path: dist.zip
@@ -153,7 +153,7 @@ jobs:
           echo "::add-mask::$OIDC_TOKEN"
           echo "token=$OIDC_TOKEN" >> "$GITHUB_OUTPUT"
       - name: Webhook
-        uses: diverta/workflow-webhook@v3
+        uses: diverta/workflow-webhook@v3.0.7
         with:
           webhook_url: "https://dev-nuxt-auth.a.kuroco.app/direct/menu/github/"
           webhook_auth_type: bearer
