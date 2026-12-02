@@ -33,7 +33,7 @@
     </v-container>
     <v-container v-else-if="positionPattern === 'left'" fluid>
         <v-card class="mx-auto" max-width="7000">
-            <v-card-title class="text-h4" v-text="subtitle" />
+            <v-card-title class="text-headline-large" v-text="subtitle" />
             <v-card-text>
                 <v-row>
                     <v-col>
@@ -50,7 +50,7 @@
     </v-container>
     <v-container v-else-if="positionPattern === 'right'" fluid>
         <v-card class="mx-auto" max-width="7000">
-            <v-card-title class="text-h5" v-text="subtitle" />
+            <v-card-title class="text-headline-small" v-text="subtitle" />
             <v-container key="start">
                 <v-row>
                     <v-col>
