@@ -24,7 +24,7 @@
         "logged_out": "Logged Out."
     },
     "login" : {
-        "welcomeback": "Welcome Back to <br> Muzica!",
+        "welcomeback": "Welcome Back to Muzica!",
         "message" : "Sign in to continue your portal",
         "demoaccount": "Demo account",
         "site_key": "Your sitekey",
