@@ -1,6 +1,6 @@
 <template>
-    <section class="p-login_content elevation-7">
-        <v-row>
+    <section class="p-login_content elevation-3">
+        <v-row no-gutters>
             <v-col cols="12" sm="6" class="pa-0">
                 <div class="p-login_intro">
                     <img src="~/assets/images/logo.png?width=150" class="p-login_logo" />
@@ -46,7 +46,7 @@
                                             </NuxtLinkLocale>
                                         </p>
                                         <div class="text-center">
-                                            <button type="submit" block x-large :loading="loading" class="c-btn_dark c-btn submit-btn text-white">
+                                            <button type="submit" :loading="loading" class="c-btn_dark c-btn submit-btn text-white">
                                                 {{ $t('common.sign_in') }}
                                             </button>
                                             <span v-html="$t('login.note')" />

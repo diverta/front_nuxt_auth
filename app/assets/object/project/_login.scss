@@ -26,8 +26,15 @@
     }
     &_content {
         position: relative;
-        max-width: 900px;
+        max-width: 1000px;
         margin: 0 auto;
+
+        @media screen and (min-width: 600px) {
+            .p-login_form,
+            .p-login_intro {
+                padding: 32px;
+            }
+        }
 
         @include lg {
             margin: 0 15px;

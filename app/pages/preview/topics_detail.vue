@@ -10,7 +10,7 @@
                                 <h1 class="mt-3 mb-3">
                                     {{ topicsDetail.subject }}
                                 </h1>
-                                <span class="c-btn c-btn_main c-btn_sm c-btn_disable white--text">
+                                <span class="c-btn c-btn_main c-btn_sm c-btn_disable text-white">
                                     {{ topicsDetail.contents_type_nm }}
                                 </span>
                             </v-col>

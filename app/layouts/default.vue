@@ -36,13 +36,13 @@
                     </v-btn>
                 </template>
                 <template v-else>
-                    <div v-if="router.currentRoute.value.path == '/signup' || router.currentRoute.value.path == '/ja/signup'" class="white--text">
+                    <div v-if="router.currentRoute.value.path == '/signup' || router.currentRoute.value.path == '/ja/signup'" class="text-white">
                         <span>Already have an account?</span>
                         <NuxtLinkLocale to="/" class="c-btn c-btn_sm c-btn_dark ml-2">
                             {{ $t('common.sign_in') }}
                         </NuxtLinkLocale>
                     </div>
-                    <div v-else class="white--text">
+                    <div v-else class="text-white">
                         <span class="d-none d-sm-inline">New to Muzica?</span>
                         <NuxtLinkLocale to="/signup/" class="c-btn c-btn_sm c-btn_dark ml-2">
                             {{ $t('signup.title') }}

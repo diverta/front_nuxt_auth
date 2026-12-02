@@ -1,5 +1,5 @@
 <template>
-    <div class="p-login_content elevation-7">
+    <div class="p-login_content elevation-3">
         <Head>
             <Meta property="og:title" content="Reminder" />
             <Meta property="og:description" content="Reminder page" />
@@ -34,7 +34,7 @@
                                     </v-col>
                                 </v-row>
                                 <v-row>
-                                    <v-col cols="12" class="text-center white--text">
+                                    <v-col cols="12" class="text-center text-white">
                                         <button type="submit" :loading="loading1" class="c-btn c-btn_dark">
                                             {{ $t('reminder.reset') }}
                                         </button>
