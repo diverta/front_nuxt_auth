@@ -46,7 +46,7 @@
                                             </NuxtLinkLocale>
                                         </p>
                                         <div class="text-center">
-                                            <button type="submit" block x-large :loading="loading" class="c-btn_dark c-btn submit-btn text-white">
+                                            <button type="submit" :loading="loading" class="c-btn_dark c-btn submit-btn text-white">
                                                 {{ $t('common.sign_in') }}
                                             </button>
                                             <span v-html="$t('login.note')" />
