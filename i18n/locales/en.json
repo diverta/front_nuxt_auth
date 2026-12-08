@@ -2,6 +2,7 @@
     "hello": "Hello, {name}!",
   "language": "Language",
     "common": {
+        "all": "All",
         "no_account": "Don't have an account?",
         "toggle_navigation": "Toggle navigation",
         "sign_out": "Sign out",
@@ -10,11 +11,11 @@
         "password" : "Password",
         "sitekey": "SiteKey",
         "id": "ID",
-        "close": "CLOSE",
+        "close": "Close",
         "hi": "Hi,",
         "back_to_listing": "Back to listing",
         "back" : "Back",
-        "submit" : "SUBMIT",
+        "submit" : "Submit",
         "edit": "Edit",
         "save": "Save",
         "agree": "I agree to the terms of Use.",
@@ -42,6 +43,8 @@
         "more_starred": "More starred post"
     },
     "detail" : {
+        "add_favorite": "Add to favourites",
+        "remove_favorite": "Remove from favourites",
         "files" : "Files:",
         "view": "View",
         "download" : "Download",

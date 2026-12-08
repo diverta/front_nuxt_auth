@@ -2,6 +2,7 @@
     "hello": "こんにちは、{name}！",
   "language": "言語",
     "common": {
+        "all": "すべて",
         "no_account": "アカウントをお持ちでない方は",
         "toggle_navigation": "メニューを開閉",
         "sign_out": "ログアウト",
@@ -42,6 +43,8 @@
         "more_starred": "お気に入り記事をもっと見る"
     },
     "detail" : {
+        "add_favorite": "お気に入りに追加",
+        "remove_favorite": "お気に入りから削除",
         "files" : "ファイル:",
         "view": "ファイルを見る",
         "download" : "ダウンロード",

@@ -10,7 +10,7 @@
                                 <h1 class="mt-3 mb-3">
                                     {{ topicsDetail.subject }}
                                 </h1>
-                                <span class="c-btn c-btn_main c-btn_sm c-btn_disable text-white">
+                                <span class="c-badge">
                                     {{ topicsDetail.contents_type_nm }}
                                 </span>
                             </v-col>
@@ -19,9 +19,7 @@
                     <!-- For favorite -->
                     <div class="text-right mt-2">
                         <div>{{ topicsDetail.inst_ymdhi.slice(0, 10) }}</div>
-                        <v-btn icon variant="text" :color="favoriteColor">
-                            <v-icon size="x-large" left> mdi-star </v-icon>
-                        </v-btn>
+                        <v-btn icon="mdi-star" variant="text" class="c-btn-icon" :color="favoriteColor" :aria-label="$t('detail.add_favorite')" disabled />
                     </div>
                 </div>
 

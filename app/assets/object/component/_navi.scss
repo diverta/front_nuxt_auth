@@ -23,39 +23,48 @@
     }
     &_filter {
         flex-wrap: wrap;
+        gap: 8px;
+        height: auto;
+        overflow: visible;
 
-        & .v-btn__content {
-            text-transform: none !important;
-            @include md {
-                font-size: 0.85em;
+        .v-btn {
+            min-height: 40px;
+            height: auto;
+            padding: 10px 16px;
+            border: 1px solid #c9d4df;
+            border-radius: 4px !important;
+            background: #fff !important;
+            color: $color_main_dark !important;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: normal;
+            text-transform: none;
+            white-space: normal;
+
+            &:focus-visible {
+                outline: 3px solid $color_main;
+                outline-offset: 3px;
             }
         }
-        & .v-size--default {
-            height: auto !important;
-            padding: 5px 15px !important;
 
-            @include md {
-                padding: 5px 8px !important;
-            }
-        }
-        & .v-item--active {
-            border-radius: 10px !important;
+        .v-btn--active {
+            border-color: $color_main_dark;
+            background: $color_main_dark !important;
             color: #fff !important;
-            height: auto !important;
-            padding: 5px 8px !important;
-
-            &::before {
-                background: $color_main;
-                opacity: 1 !important;
-            }
-        }
-        & .v-btn::before {
-            border-radius: 10px;
         }
     }
+
     &_pagination {
-        & .v-pagination__item--active {
-            background: $color_main !important;
+        .v-btn {
+            min-width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .v-pagination__item--is-active .v-btn {
+            background: $color_main_dark !important;
+            color: #fff !important;
         }
     }
 }

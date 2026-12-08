@@ -10,7 +10,7 @@
                             </div>
                             <v-card-title class="pb-0 c-article_title" v-text="topic.subject" />
                             <v-card-actions class="text-white">
-                                <span class="c-btn c-btn_dark c-btn_sm c-btn_disable mr-3">
+                                <span class="c-badge mr-3">
                                     {{ topic.contents_type_nm }}
                                 </span>
                             </v-card-actions>

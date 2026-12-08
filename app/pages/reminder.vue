@@ -34,9 +34,9 @@
                     :disabled="loading1"
                     required
                 />
-                <v-btn type="submit" color="#152e4d" size="large" rounded="sm" block :loading="loading1" :disabled="loading1">
+                <AppButton type="submit" block :loading="loading1" :disabled="loading1">
                     {{ $t('reminder.reset') }}
-                </v-btn>
+                </AppButton>
             </form>
         </template>
         <template v-else-if="pageState === 2">
@@ -69,6 +69,7 @@
                 >
                     <template #append-inner>
                         <v-btn
+                            class="c-btn-icon"
                             :icon="password_show ? 'mdi-eye-off' : 'mdi-eye'"
                             :aria-label="$t('reminder.new_password')"
                             :aria-pressed="password_show"
@@ -95,6 +96,7 @@
                 >
                     <template #append-inner>
                         <v-btn
+                            class="c-btn-icon"
                             :icon="password_show2 ? 'mdi-eye-off' : 'mdi-eye'"
                             :aria-label="$t('reminder.conf_password')"
                             :aria-pressed="password_show2"
@@ -106,9 +108,9 @@
                         />
                     </template>
                 </v-text-field>
-                <v-btn type="submit" color="#152e4d" size="large" rounded="sm" block :loading="loading2" :disabled="loading2">
+                <AppButton type="submit" block :loading="loading2" :disabled="loading2">
                     {{ $t('reminder.submit') }}
-                </v-btn>
+                </AppButton>
             </v-form>
         </template>
         <template v-else-if="pageState === 3">
@@ -116,9 +118,9 @@
             <div class="p-login_confirmation" role="status">
                 <v-icon icon="mdi-email-check-outline" size="40" aria-hidden="true" />
                 <p class="p-login_description" v-html="$t('reminder.send_emailed')" />
-                <v-btn :to="localePath('/')" color="#152e4d" size="large" rounded="sm" block>
+                <AppButton to="/" block>
                     {{ $t('common.sign_in') }}
-                </v-btn>
+                </AppButton>
             </div>
         </template>
     </AuthPanel>

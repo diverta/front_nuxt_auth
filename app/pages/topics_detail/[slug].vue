@@ -10,7 +10,7 @@
                                 <h1 class="mt-3 mb-3">
                                     {{ topicsDetail.subject }}
                                 </h1>
-                                <span class="c-btn c-btn_main c-btn_sm c-btn_disable text-white">
+                                <span class="c-badge">
                                     {{ topicsDetail.contents_type_nm }}
                                 </span>
                             </v-col>
@@ -19,9 +19,15 @@
                     <!-- For favorite -->
                     <div class="text-right mt-2">
                         <div>{{ topicsDetail.inst_ymdhi.slice(0, 10) }}</div>
-                        <v-btn icon variant="text" :color="favoriteColor" @click="onClickToggleFavorite">
-                            <v-icon size="x-large" left> mdi-star </v-icon>
-                        </v-btn>
+                        <v-btn
+                            icon="mdi-star"
+                            variant="text"
+                            class="c-btn-icon"
+                            :color="favoriteColor"
+                            :aria-label="$t(favoriteColor === 'grey' ? 'detail.add_favorite' : 'detail.remove_favorite')"
+                            :aria-pressed="favoriteColor !== 'grey'"
+                            @click="onClickToggleFavorite"
+                        />
                     </div>
                 </div>
 
@@ -46,10 +52,9 @@
 
             <!-- </v-row> -->
             <div class="text-center col mt-5">
-                <NuxtLinkLocale to="/topics_list" class="c-btn c-btn_dark c-btn_icon">
+                <AppButton to="/topics_list" secondary prepend-icon="mdi-arrow-left">
                     {{ $t('common.back_to_listing') }}
-                    <v-icon class="icon pr-2"> mdi-undo-variant </v-icon>
-                </NuxtLinkLocale>
+                </AppButton>
             </div>
         </template>
     </PageLoading>

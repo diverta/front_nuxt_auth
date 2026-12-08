@@ -50,10 +50,9 @@
                     </v-row>
                 </v-col>
                 <div class="d-flex justify-center mt-6 mb-4">
-                    <NuxtLinkLocale to="/profile/edit" class="c-btn c-btn_dark d-inline-flex align-center ga-2 px-6 py-3">
+                    <AppButton to="/profile/edit" prepend-icon="mdi-pencil">
                         <span>{{ $t('common.edit') }}</span>
-                        <v-icon class="icon c-text_white" size="20">mdi-pencil</v-icon>
-                    </NuxtLinkLocale>
+                    </AppButton>
                 </div>
             </section>
         </PageLoading>

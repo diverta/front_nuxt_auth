@@ -60,6 +60,7 @@
             >
                 <template #append-inner>
                     <v-btn
+                        class="c-btn-icon"
                         :icon="showsPassword ? 'mdi-eye-off' : 'mdi-eye'"
                         :aria-label="$t('common.password')"
                         :aria-pressed="showsPassword"
@@ -74,9 +75,9 @@
             <div class="p-login_recovery">
                 <NuxtLinkLocale to="/reminder/">{{ $t('login.forget_password') }}</NuxtLinkLocale>
             </div>
-            <v-btn type="submit" color="#152e4d" size="large" rounded="sm" block :loading="loading" :disabled="loading">
+            <AppButton type="submit" block :loading="loading" :disabled="loading">
                 {{ $t('common.sign_in') }}
-            </v-btn>
+            </AppButton>
         </form>
         <p class="p-login_note" v-html="$t('login.note')" />
     </AuthPanel>
