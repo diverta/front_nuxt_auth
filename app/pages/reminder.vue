@@ -13,7 +13,7 @@
         </template>
         <template #aside>
             <p class="p-login_secondary">
-                {{ $t('reminder.sign_up') }}
+                {{ $t('common.no_account') }}
                 <NuxtLinkLocale to="/signup/">{{ $t('signup.title') }}</NuxtLinkLocale>
             </p>
         </template>
@@ -160,7 +160,7 @@ const reminder = async () => {
     if (loading1.value) return;
     loading1.value = true;
     try {
-        const response = await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
+        await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
             method: 'POST',
             server: false,
             body: {
@@ -190,7 +190,7 @@ const set_password = async () => {
     }
     loading2.value = true;
     try {
-        const response = await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
+        await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
             method: 'POST',
             server: false,
             body: {

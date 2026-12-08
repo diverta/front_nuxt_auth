@@ -68,7 +68,6 @@
 </template>
 <script setup>
 const loading = ref(true);
-const { authUser } = useAuth();
 const { t } = useI18n();
 const snackbar = useSnackbar();
 const route = useRoute();

@@ -24,7 +24,7 @@
 
 <script setup>
 const localePath = useLocalePath();
-const props = defineProps({
+defineProps({
     topics: {
         type: Array,
         required: false,

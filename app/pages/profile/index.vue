@@ -63,7 +63,6 @@
 const loading = ref(true);
 const { t } = useI18n();
 const snackbar = useSnackbar();
-const { authUser } = useAuth();
 const placeholder = computed(() => {
     return new URL('@/assets/images/avatar-placeholder.png', import.meta.url).href;
 });

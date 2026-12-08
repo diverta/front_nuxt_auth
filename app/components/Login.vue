@@ -16,6 +16,10 @@
                     <dd>demo0512</dd>
                 </dl>
             </div>
+            <p class="p-login_secondary">
+                {{ $t('common.no_account') }}
+                <NuxtLinkLocale to="/signup/">{{ $t('signup.title') }}</NuxtLinkLocale>
+            </p>
         </template>
         <h2 id="sign-in-heading">{{ $t('common.sign_in') }}</h2>
         <form @submit.prevent="handleLogin">
@@ -86,7 +90,6 @@ const formData = reactive({
     email: '',
     password: ''
 });
-const error = ref(null);
 
 const loading = ref(false);
 const showsPassword = ref(false);
@@ -99,7 +102,6 @@ const handleLogin = async () => {
         setSitekey(sitekey.value);
         await login({ ...formData });
     } catch (e) {
-        error.value = e?.data?.errors || [];
         snackbar.add({
             type: 'error',
             text: e?.response?._data?.errors?.[0]?.message || t('slackbar.login_fail')
