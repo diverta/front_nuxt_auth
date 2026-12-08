@@ -2,6 +2,9 @@
     "hello": "Hello, {name}!",
   "language": "Language",
     "common": {
+        "no_account": "Don't have an account?",
+        "toggle_navigation": "Toggle navigation",
+        "sign_out": "Sign out",
         "loading": "Loading…",
         "sign_in": "Sign In",
         "password" : "Password",
@@ -87,7 +90,6 @@
         "welcome_title": "Let's get you back to Muzica",
         "welcome_message": "Reset your password to regain access to your Muzica account.",
         "back_to_login": "Back to sign in",
-        "sign_up": "Don't have an account?",
         "password_reset" : "Password reset",
         "send_email" : "A password reset URL will be sent to the email address you provided.",
         "send_emailed": "A password reset URL has been sent to <br>the email address you provided.",
