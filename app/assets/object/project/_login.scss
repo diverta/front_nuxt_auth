@@ -16,7 +16,6 @@
     max-width: 1040px;
     margin: 32px auto;
     overflow: hidden;
-    border: 0;
     border-radius: 4px;
     background: #fff;
 
@@ -26,28 +25,17 @@
         gap: 40px;
         height: 100%;
         padding: 48px 36px;
-        border-radius: 0;
         background: #152e4d;
         color: #fff;
-
-        &::before {
-            content: none;
-        }
     }
 
     .p-login_logo {
-        position: static;
         width: 160px;
         max-width: 100%;
         margin: 0;
-        border: 0;
-        background: transparent;
     }
 
     .p-login_intro-text {
-        position: static;
-        transform: none;
-
         .heading {
             color: #fff;
             margin: 0 0 16px;
@@ -97,9 +85,7 @@
         flex-direction: column;
         justify-content: center;
         height: 100%;
-        max-width: none;
         padding: 48px;
-        border-radius: 0;
 
         h2 {
             margin: 0 0 32px;
@@ -145,11 +131,8 @@
             padding: 24px 20px;
         }
     }
-}
 
-.p-login_content {
     .p-login_intro a {
-        color: #fff;
         text-underline-offset: 4px;
 
         &:focus-visible {
@@ -171,11 +154,13 @@
     .p-login_actions {
         margin-top: 24px;
         font-size: 0.875rem;
+        color: #b7cadd;
     }
 
     .p-login_actions a,
     .p-login_secondary a {
         color: #fff !important;
+        font-weight: 600;
     }
 
     .p-login_secondary {
@@ -188,7 +173,6 @@
 
         a {
             display: inline-block;
-            font-weight: 600;
         }
     }
 

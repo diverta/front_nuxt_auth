@@ -59,15 +59,3 @@
         }
     }
 }
-
-.c-navi_side-trigger {
-    z-index: 9;
-
-    & .mdi-menu {
-        display: none;
-    }
-    &_icon {
-        position: relative;
-        left: -36px;
-    }
-}

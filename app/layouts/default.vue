@@ -1,54 +1,60 @@
 <template>
     <ClientOnly>
         <v-app class="l-content_wrap" :class="{ 'p-dashboard': isLoggedIn, 'p-login': !isLoggedIn }">
-            <v-navigation-drawer v-if="authUser.member_id" id="c-navi_side" v-model="drawer" theme="dark">
-                <div class="text-center py-4">
-                    <NuxtLinkLocale to="/">
-                        <img src="~/assets/images/logo.png?width=150" class="c-navi_side-logo" />
-                    </NuxtLinkLocale>
-                </div>
+            <v-navigation-drawer v-if="isLoggedIn" id="c-navi_side" v-model="drawer" theme="dark">
                 <v-list>
-                    <v-list-item v-for="(item, i) in items" :key="i" :to="localePath(item.to)" router exact class="l-mainmenu_item">
-                        <v-list-item-action>
+                    <v-list-item v-for="item in items" :key="item.to" :to="localePath(item.to)" exact class="l-mainmenu_item">
+                        <template #prepend>
                             <v-icon>{{ item.icon }}</v-icon>
-                        </v-list-item-action>
+                        </template>
 
-                        <v-list-item-title v-text="authUser.member_id && item.titleLoggedIn ? item.titleLoggedIn : item.title" />
+                        <v-list-item-title v-text="item.titleLoggedIn || item.title" />
                     </v-list-item>
                 </v-list>
             </v-navigation-drawer>
 
-            <v-app-bar :clipped-left="clipped" color="#1414A0" dense dark app class="l-header_toolbar">
-                <v-app-bar-nav-icon v-if="authUser.member_id" class="c-navi_side-trigger" @click.stop="drawer = !drawer" />
-                <i v-if="drawer" class="c-navi_side-trigger_icon mdi-menu mdi v-icon v-icon--size-default" aria-hidden="true"></i>
-                <i v-else class="c-navi_side-trigger_icon mdi-format-indent-decrease mdi v-icon v-icon--size-default" aria-hidden="true"></i>
+            <v-app-bar
+                :color="isLoggedIn ? '#152e4d' : 'transparent'"
+                theme="dark"
+                height="64"
+                :order="-1"
+                :elevation="0"
+                :absolute="!isLoggedIn"
+                class="l-header_toolbar"
+                :class="{ 'l-header_toolbar--guest': !isLoggedIn }"
+            >
+                <v-expand-x-transition>
+                    <NuxtLinkLocale v-if="isLoggedIn && drawer" to="/" class="l-header_brand">
+                        <img src="~/assets/images/logo.png?width=150" width="116" height="32" alt="Muzica" />
+                    </NuxtLinkLocale>
+                </v-expand-x-transition>
+                <v-app-bar-nav-icon
+                    v-if="isLoggedIn"
+                    class="l-header_menu"
+                    :icon="drawer ? 'mdi-menu-open' : 'mdi-menu'"
+                    :aria-label="$t('common.toggle_navigation')"
+                    :aria-expanded="Boolean(drawer)"
+                    aria-controls="c-navi_side"
+                    @click.stop="drawer = !drawer"
+                />
                 <v-spacer />
-
-                <v-toolbar-title v-if="authUser.member_id" height="30" class="l-header_user" v-text="$t('common.hi') + authUser.name1" />
-
-                <div class="l-header_lang">
-                    <v-select v-model="language" :items="langOptions" item-title="text" item-value="value" />
-                </div>
-
-                <template v-if="authUser.member_id">
-                    <v-btn icon class="l-header_logout" @click="handleLogout">
-                        <v-icon>mdi-exit-to-app</v-icon>
-                    </v-btn>
-                </template>
-                <template v-else>
-                    <div v-if="router.currentRoute.value.path == '/signup' || router.currentRoute.value.path == '/ja/signup'" class="text-white">
-                        <span>Already have an account?</span>
-                        <NuxtLinkLocale to="/" class="c-btn c-btn_sm c-btn_dark ml-2">
-                            {{ $t('common.sign_in') }}
-                        </NuxtLinkLocale>
-                    </div>
-                    <div v-else class="text-white">
-                        <span class="d-none d-sm-inline">New to Muzica?</span>
-                        <NuxtLinkLocale to="/signup/" class="c-btn c-btn_sm c-btn_dark ml-2">
-                            {{ $t('signup.title') }}
-                        </NuxtLinkLocale>
-                    </div>
-                </template>
+                <span v-if="isLoggedIn" class="l-header_user" :title="$t('common.hi') + authUser.name1">
+                    {{ $t('common.hi') + authUser.name1 }}
+                </span>
+                <v-select
+                    v-model="language"
+                    class="l-header_lang"
+                    theme="light"
+                    bg-color="white"
+                    :items="langOptions"
+                    item-title="text"
+                    item-value="value"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    :aria-label="$t('language')"
+                />
+                <v-btn v-if="isLoggedIn" icon="mdi-logout" variant="text" class="l-header_logout" :aria-label="$t('common.sign_out')" :title="$t('common.sign_out')" @click="handleLogout" />
             </v-app-bar>
 
             <v-main>
@@ -67,7 +73,6 @@ const { locale, setLocale } = useI18n();
 const localePath = useLocalePath();
 const router = useRouter();
 const drawer = ref(null);
-const clipped = ref(false);
 
 const language = computed({
     get: () => locale.value,
