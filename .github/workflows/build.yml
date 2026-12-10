@@ -44,6 +44,7 @@ jobs:
         uses: actions/setup-node@v7.1.0
         with:
           node-version: '26.x'
+          check-latest: true
       - name: CI Cache
         uses: actions/cache@v6.1.0
         id: node_modules_cache_id
@@ -109,6 +110,7 @@ jobs:
         uses: actions/setup-node@v7.1.0
         with:
           node-version: '26.x'
+          check-latest: true
       - name: CI Cache
         uses: actions/cache@v6.1.0
         id: node_modules_cache_id
