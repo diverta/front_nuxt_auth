@@ -91,12 +91,18 @@ jobs:
           echo "::add-mask::$OIDC_TOKEN"
           echo "token=$OIDC_TOKEN" >> "$GITHUB_OUTPUT"
       - name: Webhook
+        id: webhook
         uses: diverta/workflow-webhook@v3.0.7
         with:
           webhook_url: "https://dev-nuxt-auth.a.kuroco.app/direct/menu/github/"
           webhook_auth_type: bearer
           webhook_auth: ${{ steps.kuroco_oidc.outputs.token }}
           data: '{"single_zip":"1","domain":"dev-nuxt-auth.g.kuroco-front.app","pr":"${{ github.event.issue.pull_request.url }}",  "repository":"${{ github.repository }}", "run_id":"${{ github.run_id }}", "hash":"${{ steps.get_branch.outputs.sha }}"}'
+      - name: Show webhook error
+        if: ${{ failure() && steps.webhook.conclusion == 'failure' }}
+        env:
+          WEBHOOK_RESPONSE: ${{ steps.webhook.outputs.response-body }}
+        run: printf '%s\n' "$WEBHOOK_RESPONSE"
           
   #for Push
   pushed_build:
@@ -155,9 +161,15 @@ jobs:
           echo "::add-mask::$OIDC_TOKEN"
           echo "token=$OIDC_TOKEN" >> "$GITHUB_OUTPUT"
       - name: Webhook
+        id: webhook
         uses: diverta/workflow-webhook@v3.0.7
         with:
           webhook_url: "https://dev-nuxt-auth.a.kuroco.app/direct/menu/github/"
           webhook_auth_type: bearer
           webhook_auth: ${{ steps.kuroco_oidc.outputs.token }}
           data: '{"single_zip":"1","domain":"dev-nuxt-auth.g.kuroco-front.app", "repository":"${{ github.repository }}", "run_id":"${{ github.run_id }}", "hash":"${{ github.sha }}"}'
+      - name: Show webhook error
+        if: ${{ failure() && steps.webhook.conclusion == 'failure' }}
+        env:
+          WEBHOOK_RESPONSE: ${{ steps.webhook.outputs.response-body }}
+        run: printf '%s\n' "$WEBHOOK_RESPONSE"
