@@ -8,93 +8,231 @@
 }
 
 .p-login {
-    //background: linear-gradient(to bottom, #0f1015, #07080a) !important;
     background: linear-gradient(to bottom, #43a8ff, #1777ca) !important;
+}
 
-    &_form {
-        margin: 0 auto;
-        padding: 25px;
-        max-width: 600px;
-        border-radius: 0 10px 10px 0 !important;
+.p-login_content {
+    width: 100%;
+    max-width: 1040px;
+    margin: 32px auto;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #fff;
 
-        @include sm {
-            border-radius: 0 0 10px 10px !important;
-        }
-        & .submit-btn {
-            width: 100%;
-        }
-    }
-    &_content {
-        position: relative;
-        max-width: 900px;
-        margin: 0 auto;
-
-        @include lg {
-            margin: 0 15px;
-        }
-        &-inner {
-            min-height: 300px;
-        }
-    }
-    &_intro {
-        //background: linear-gradient(to bottom, #2a91e9, #196eb7) !important;
-        background: linear-gradient(to bottom, #152e4d, #051324) !important;
+    .p-login_intro {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
         height: 100%;
-        padding: 25px;
+        padding: 48px 36px;
+        background: #152e4d;
         color: #fff;
-        position: relative;
-        border-radius: 10px 0 0 10px;
-        overflow: hidden;
+    }
 
-        @include sm {
-            border-radius: 10px 10px 0 0 !important;
-        }
-        &::before {
-            content: '';
-            opacity: 0.1;
-            width: 100%;
-            height: 200px;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            background-image: linear-gradient(to bottom, #051324, rgba(0, 0, 0, 0)), radial-gradient(circle, #fff 30%, transparent 10%), radial-gradient(circle, #fff 30%, transparent 10%);
-            background-size:
-                100%,
-                10px 10px,
-                10px 10px;
-            background-position:
-                0 0,
-                0 0,
-                50px 50px;
-            background-repeat: repeat;
-        }
-        &-text {
-            top: 50%;
-            position: relative;
-            transform: translateY(-50%);
+    .p-login_logo {
+        width: 160px;
+        max-width: 100%;
+        margin: 0;
+    }
 
-            @include sm {
-                transform: none;
-                top: 0;
-            }
-            & .heading {
-                color: #fff;
-            }
+    .p-login_intro-text {
+        .heading {
+            color: #fff;
+            margin: 0 0 16px;
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            margin: 0;
+            color: #d3dfeb;
+            line-height: 1.6;
         }
     }
-    &_logo {
-        max-width: 250px;
-        display: block;
-        margin: 0 auto;
-        position: absolute;
-        width: 100%;
-        left: 0;
-        right: 0;
-        top: 40px;
 
-        @include sm {
-            position: relative;
-            top: 0;
+    .p-login_demo {
+        margin-top: auto;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.8125rem;
+
+        p {
+            margin: 0 0 16px;
+            font-weight: 600;
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 10px 16px;
+            margin: 0;
+        }
+
+        dt {
+            color: #b7cadd;
+        }
+
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .p-login_form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        padding: 48px;
+
+        h2 {
+            margin: 0 0 32px;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #152e4d;
+        }
+
+        form {
+            display: grid;
+            gap: 20px;
+        }
+    }
+
+    .p-login_recovery {
+        text-align: right;
+        font-size: 0.875rem;
+    }
+
+    .p-login_note {
+        margin: 28px 0 0;
+        color: #596b7d;
+        font-size: 0.75rem;
+        line-height: 1.7;
+    }
+
+    @media screen and (max-width: 839.98px) {
+        margin: 20px auto;
+
+        .p-login_intro {
+            gap: 24px;
+            padding: 28px;
+        }
+
+        .p-login_form {
+            padding: 32px 28px;
+        }
+    }
+
+    @media screen and (max-width: 399.98px) {
+        .p-login_intro,
+        .p-login_form {
+            padding: 24px 20px;
+        }
+    }
+
+    .p-login_intro a {
+        text-underline-offset: 4px;
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 4px;
+        }
+    }
+
+    .p-login_description {
+        margin: 0;
+        color: #596b7d;
+        line-height: 1.7;
+    }
+
+    .p-login_form > .p-login_description {
+        margin-bottom: 28px;
+    }
+
+    .p-login_actions {
+        margin-top: 24px;
+        font-size: 0.875rem;
+        color: #b7cadd;
+    }
+
+    .p-login_actions a,
+    .p-login_secondary a {
+        color: #fff !important;
+        font-weight: 600;
+    }
+
+    .p-login_secondary {
+        margin: auto 0 0;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        color: #d3dfeb;
+        font-size: 0.8125rem;
+        line-height: 1.7;
+
+        a {
+            display: inline-block;
+        }
+    }
+
+    .p-login_confirmation {
+        display: grid;
+        gap: 24px;
+        justify-items: start;
+
+        .v-icon {
+            color: #1777ca;
+        }
+    }
+
+    &--registration {
+        max-width: 1200px;
+
+        .p-login_form {
+            justify-content: flex-start;
+        }
+
+        .signup-form_container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0 20px;
+        }
+
+        .signup-form_container > .formkit-outer {
+            grid-column: auto;
+            grid-row: auto;
+            min-width: 0;
+        }
+
+        .formkit-outer,
+        .formkit-wrapper {
+            max-width: none;
+        }
+
+        .formkit-inner {
+            border-radius: 4px;
+        }
+
+        .formkit-label,
+        .formkit-legend {
+            color: #152e4d;
+        }
+
+        .signup-form_elm-submit {
+            width: 100%;
+        }
+
+        @media screen and (min-width: 1100px) {
+            .signup-form_container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .signup-form_container > .signup-form_elm-sitekey,
+            .signup-form_container > .signup-form_elm-hobby,
+            .signup-form_container > .signup-form_elm-notes {
+                grid-column: 1 / -1;
+            }
         }
     }
 }

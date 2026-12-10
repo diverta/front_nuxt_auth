@@ -1,123 +1,129 @@
 <template>
-    <div class="p-login_content elevation-7">
+    <AuthPanel labelledby="reminder-heading">
         <Head>
             <Meta property="og:title" content="Reminder" />
             <Meta property="og:description" content="Reminder page" />
         </Head>
-        <v-row>
-            <v-col class="pa-0 col-sm-6 col-12">
-                <div class="p-login_intro">
-                    <img src="~/assets/images/logo.png?width=150px" class="p-login_logo" />
-                    <div class="p-login_intro-text">
-                        <h1 class="heading">
-                            <span v-html="$t('reminder.back_to_login')" />
-                            <v-icon dark right large class="icon"> mdi-undo-variant </v-icon>
-                        </h1>
-                        <p v-html="$t('reminder.sign_up')" />
-                    </div>
-                </div>
-            </v-col>
-            <v-col class="pa-0 col-sm-6 col-12">
-                <v-card v-if="pageState == 1" outlined>
-                    <div class="p-login_form">
-                        <v-form @submit.prevent="reminder">
-                            <v-card-title>
-                                <h2 align="left" class="pb-4 c-text_blue">
-                                    {{ $t('reminder.password_reset') }}
-                                </h2>
-                            </v-card-title>
-                            <v-container fluid>
-                                <v-row>
-                                    <v-col cols="12">
-                                        <p>{{ $t('reminder.send_email') }}</p>
-                                        <v-text-field v-model="formData.email" label="Email address" type="email" autocomplete="off" outlined />
-                                    </v-col>
-                                </v-row>
-                                <v-row>
-                                    <v-col cols="12" class="text-center white--text">
-                                        <button type="submit" :loading="loading1" class="c-btn c-btn_dark">
-                                            {{ $t('reminder.reset') }}
-                                        </button>
-                                    </v-col>
-                                </v-row>
-                            </v-container>
-                        </v-form>
-                    </div>
-                </v-card>
-                <v-card v-else-if="pageState == 2">
-                    <div class="p-login_form">
-                        <v-form ref="form2" lazy-validation @submit.prevent="set_password">
-                            <v-card-title>
-                                <h2 align="center" class="pb-4 c-text_blue">
-                                    <p>{{ $t('reminder.set_password') }}</p>
-                                </h2>
-                            </v-card-title>
-                            <v-container fluid class="p-login_content-inner">
-                                <v-row>
-                                    <v-col cols="12 py-0">
-                                        <p>{{ $t('reminder.temp_password') }}</p>
-                                        <v-text-field v-model="formData.temporaryPassword" :type="text" label="" outlined />
-                                    </v-col>
-                                </v-row>
-                                <v-row>
-                                    <v-col cols="12 py-0">
-                                        <p>{{ $t('reminder.new_password') }}</p>
-                                        <v-text-field
-                                            v-model="formData.password"
-                                            :append-icon="password_show ? 'mdi-eye' : 'mdi-eye-off'"
-                                            :rules="[rules.required, rules.password_min]"
-                                            :type="password_show ? 'text' : 'password'"
-                                            label=""
-                                            :hint="$t('reminder.rule')"
-                                            counter
-                                            outlined
-                                            @click:append="password_show = !password_show"
-                                        />
-                                    </v-col>
-                                </v-row>
-                                <v-row>
-                                    <v-col cols="12 pt-0">
-                                        <p>{{ $t('reminder.conf_password') }}</p>
-                                        <v-text-field
-                                            v-model="formData.confirmPassword"
-                                            :append-icon="password_show2 ? 'mdi-eye' : 'mdi-eye-off'"
-                                            :rules="[rules.required, rules.password_min, rules.password2]"
-                                            :type="password_show2 ? 'text' : 'password'"
-                                            label=""
-                                            :hint="$t('reminder.rule')"
-                                            counter
-                                            outlined
-                                            @click:append="password_show2 = !password_show2"
-                                        />
-                                    </v-col>
-                                </v-row>
-                                <v-row>
-                                    <v-col cols="12">
-                                        <v-btn type="submit" block x-large color="success" dark :loading="loading2">
-                                            {{ $t('reminder.submit') }}
-                                        </v-btn>
-                                    </v-col>
-                                </v-row>
-                            </v-container>
-                        </v-form>
-                    </div>
-                </v-card>
-                <v-card v-else-if="pageState == 3">
-                    <div class="p-login_form">
-                        <v-form>
-                            <v-container fluid>
-                                <v-row class="p-login_content-inner">
-                                    <v-col cols="12" class="align-self-center">
-                                        <p align="center" v-html="$t('reminder.send_emailed')" />
-                                    </v-col>
-                                </v-row>
-                            </v-container>
-                        </v-form>
-                    </div>
-                </v-card>
-            </v-col>
-        </v-row>
-    </div>
+        <template #intro>
+            <h1 class="heading">{{ $t('reminder.welcome_title') }}</h1>
+            <p>{{ $t('reminder.welcome_message') }}</p>
+            <div class="p-login_actions">
+                <NuxtLinkLocale to="/">{{ $t('reminder.back_to_login') }}</NuxtLinkLocale>
+            </div>
+        </template>
+        <template #aside>
+            <p class="p-login_secondary">
+                {{ $t('common.no_account') }}
+                <NuxtLinkLocale to="/signup/">{{ $t('signup.title') }}</NuxtLinkLocale>
+            </p>
+        </template>
+
+        <template v-if="pageState === 1">
+            <h2 id="reminder-heading">{{ $t('reminder.password_reset') }}</h2>
+            <form @submit.prevent="reminder">
+                <p class="p-login_description">{{ $t('reminder.send_email') }}</p>
+                <v-text-field
+                    v-model="formData.email"
+                    :label="$t('login.email')"
+                    type="email"
+                    autocomplete="email"
+                    variant="outlined"
+                    density="comfortable"
+                    color="#1777ca"
+                    hide-details="auto"
+                    :disabled="loading1"
+                    required
+                />
+                <AppButton type="submit" block :loading="loading1" :disabled="loading1">
+                    {{ $t('reminder.reset') }}
+                </AppButton>
+            </form>
+        </template>
+        <template v-else-if="pageState === 2">
+            <h2 id="reminder-heading">{{ $t('reminder.set_password') }}</h2>
+            <v-form ref="form2" @submit.prevent="set_password">
+                <v-text-field
+                    v-model="formData.temporaryPassword"
+                    :label="$t('reminder.temp_password')"
+                    :rules="[rules.required]"
+                    type="password"
+                    autocomplete="off"
+                    variant="outlined"
+                    density="comfortable"
+                    color="#1777ca"
+                    hide-details="auto"
+                    :disabled="loading2"
+                />
+                <v-text-field
+                    v-model="formData.password"
+                    :label="$t('reminder.new_password')"
+                    :rules="[rules.required, rules.password_min]"
+                    :type="password_show ? 'text' : 'password'"
+                    :hint="$t('reminder.rule')"
+                    autocomplete="new-password"
+                    variant="outlined"
+                    density="comfortable"
+                    color="#1777ca"
+                    hide-details="auto"
+                    :disabled="loading2"
+                >
+                    <template #append-inner>
+                        <v-btn
+                            class="c-btn-icon"
+                            :icon="password_show ? 'mdi-eye-off' : 'mdi-eye'"
+                            :aria-label="$t('reminder.new_password')"
+                            :aria-pressed="password_show"
+                            :disabled="loading2"
+                            variant="text"
+                            size="small"
+                            type="button"
+                            @click="password_show = !password_show"
+                        />
+                    </template>
+                </v-text-field>
+                <v-text-field
+                    v-model="formData.confirmPassword"
+                    :label="$t('reminder.conf_password')"
+                    :rules="[rules.required, rules.password_min, rules.password2]"
+                    :type="password_show2 ? 'text' : 'password'"
+                    :hint="$t('reminder.rule')"
+                    autocomplete="new-password"
+                    variant="outlined"
+                    density="comfortable"
+                    color="#1777ca"
+                    hide-details="auto"
+                    :disabled="loading2"
+                >
+                    <template #append-inner>
+                        <v-btn
+                            class="c-btn-icon"
+                            :icon="password_show2 ? 'mdi-eye-off' : 'mdi-eye'"
+                            :aria-label="$t('reminder.conf_password')"
+                            :aria-pressed="password_show2"
+                            :disabled="loading2"
+                            variant="text"
+                            size="small"
+                            type="button"
+                            @click="password_show2 = !password_show2"
+                        />
+                    </template>
+                </v-text-field>
+                <AppButton type="submit" block :loading="loading2" :disabled="loading2">
+                    {{ $t('reminder.submit') }}
+                </AppButton>
+            </v-form>
+        </template>
+        <template v-else-if="pageState === 3">
+            <h2 id="reminder-heading">{{ $t('reminder.password_reset') }}</h2>
+            <div class="p-login_confirmation" role="status">
+                <v-icon icon="mdi-email-check-outline" size="40" aria-hidden="true" />
+                <p class="p-login_description" v-html="$t('reminder.send_emailed')" />
+                <AppButton to="/" block>
+                    {{ $t('common.sign_in') }}
+                </AppButton>
+            </div>
+        </template>
+    </AuthPanel>
 </template>
 <script setup>
 const route = useRoute();
@@ -153,9 +159,10 @@ onMounted(() => {
 });
 
 const reminder = async () => {
+    if (loading1.value) return;
     loading1.value = true;
     try {
-        const response = await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
+        await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
             method: 'POST',
             server: false,
             body: {
@@ -178,13 +185,14 @@ const reminder = async () => {
 };
 
 const set_password = async () => {
+    if (loading2.value) return;
     const isValid = await form2.value?.validate();
-    if (!isValid.valid) {
+    if (!isValid?.valid) {
         return;
     }
     loading2.value = true;
     try {
-        const response = await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
+        await $fetch(`${apiDomain.baseURL}/rcms-api/1/reminder`, {
             method: 'POST',
             server: false,
             body: {

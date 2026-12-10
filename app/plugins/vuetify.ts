@@ -5,7 +5,10 @@ import * as components from 'vuetify/components'
 
 export default defineNuxtPlugin((app) => {
   const vuetify = createVuetify({
-    components
+    components,
+    theme: {
+      defaultTheme: 'light',
+    },
   })
   app.vueApp.use(vuetify)
 })

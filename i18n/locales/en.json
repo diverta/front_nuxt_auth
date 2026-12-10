@@ -2,16 +2,20 @@
     "hello": "Hello, {name}!",
   "language": "Language",
     "common": {
+        "all": "All",
+        "no_account": "Don't have an account?",
+        "toggle_navigation": "Toggle navigation",
+        "sign_out": "Sign out",
         "loading": "Loading…",
         "sign_in": "Sign In",
         "password" : "Password",
         "sitekey": "SiteKey",
         "id": "ID",
-        "close": "CLOSE",
+        "close": "Close",
         "hi": "Hi,",
         "back_to_listing": "Back to listing",
         "back" : "Back",
-        "submit" : "SUBMIT",
+        "submit" : "Submit",
         "edit": "Edit",
         "save": "Save",
         "agree": "I agree to the terms of Use.",
@@ -24,7 +28,7 @@
         "logged_out": "Logged Out."
     },
     "login" : {
-        "welcomeback": "Welcome Back to <br> Muzica!",
+        "welcomeback": "Welcome Back to Muzica!",
         "message" : "Sign in to continue your portal",
         "demoaccount": "Demo account",
         "site_key": "Your sitekey",
@@ -39,6 +43,8 @@
         "more_starred": "More starred post"
     },
     "detail" : {
+        "add_favorite": "Add to favourites",
+        "remove_favorite": "Remove from favourites",
         "files" : "Files:",
         "view": "View",
         "download" : "Download",
@@ -72,6 +78,9 @@
         "choose_file":"Choose file type/ upload file."
     },
     "signup": {
+        "welcome_title": "Welcome to Muzica",
+        "welcome_message": "Create your account to stay connected with your team and access the latest updates, all in one place.",
+        "already_have_account": "Already have an account?",
         "title": "Sign up",
         "text": "Please complete the form below to sign up",
         "success":"Your registration is successful."
@@ -81,8 +90,9 @@
         "thanks":"Thanks! Your inquiry has been submitted."
     },
     "reminder": {
-        "back_to_login": "Back to <a href='/'>login</a>",
-        "sign_up": "Don't have an account? <a href='/signup/'>Sign up here</a>",
+        "welcome_title": "Let's get you back to Muzica",
+        "welcome_message": "Reset your password to regain access to your Muzica account.",
+        "back_to_login": "Back to sign in",
         "password_reset" : "Password reset",
         "send_email" : "A password reset URL will be sent to the email address you provided.",
         "send_emailed": "A password reset URL has been sent to <br>the email address you provided.",
