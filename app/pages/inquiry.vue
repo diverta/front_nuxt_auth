@@ -176,6 +176,8 @@ const handleFileUpload = async ({ key, event }) => {
         const response = await $fetch(`${apiDomain.baseURL}/rcms-api/1/upload`, {
             credentials: 'include',
             method: 'POST',
+            // multipart/form-data is rejected by Kuroco's CSRF protection without this header
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
             body: fileData
         });
 

@@ -65,7 +65,9 @@ export const useAuth = () => {
         await $fetch(`${apiDomain.baseURL}/rcms-api/1/logout`, {
             method: 'POST',
             server: false,
-            credentials: 'include'
+            credentials: 'include',
+            /** no body means no JSON Content-Type, so this header is required by Kuroco's CSRF protection */
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
         }).catch(() => {
             /** NP, to run following process */
         });
