@@ -1,65 +1,86 @@
 <template>
-    <section class="p-login_content elevation-7">
-        <v-row>
-            <v-col cols="12" sm="6" class="pa-0">
-                <div class="p-login_intro">
-                    <img src="~/assets/images/logo.png?width=150" class="p-login_logo" />
-                    <div class="p-login_intro-text">
-                        <h1 class="heading">
-                            <span v-html="$t('login.welcomeback')" />
-                        </h1>
-                        <p>{{ $t('login.message') }}</p>
-                        <p>
-                            {{ $t('login.demoaccount') }}<br />
-                            <strong>{{ $t('common.sitekey') }}：</strong>dev-nuxt-auth<br />
-                            <strong>{{ $t('common.id') }}：</strong>demo@kuroco-mail.app<br />
-                            <strong>{{ $t('common.password') }}：</strong>demo0512<br />
-                        </p>
-                    </div>
-                </div>
-            </v-col>
-            <v-col cols="12" sm="6" class="pa-0">
-                <v-card outlined>
-                    <div class="p-login_form">
-                        <form @submit.prevent="handleLogin">
-                            <div class="login-screen lgn-left">
-                                <v-card-title>
-                                    <h2 class="pb-4 c-text_blue">
-                                        {{ $t('common.sign_in') }}
-                                    </h2>
-                                </v-card-title>
-                                <v-card-text class="inner">
-                                    <form @submit.prevent="handleLogin">
-                                        <v-text-field v-model="sitekey" :label="$t('login.site_key')" type="text" outlined />
-                                        <v-text-field v-model="formData.email" :label="$t('login.email')" type="email" outlined />
-                                        <v-text-field
-                                            v-model="formData.password"
-                                            :label="$t('common.password')"
-                                            :type="showsPassword ? 'text' : 'password'"
-                                            :append-icon="showsPassword ? 'mdi-eye' : 'mdi-eye-off'"
-                                            outlined
-                                            @click:append="() => (showsPassword = !showsPassword)"
-                                        />
-                                        <p class="pb-3">
-                                            <NuxtLinkLocale to="/reminder/">
-                                                {{ $t('login.forget_password') }}
-                                            </NuxtLinkLocale>
-                                        </p>
-                                        <div class="text-center">
-                                            <button type="submit" block x-large :loading="loading" class="c-btn_dark c-btn submit-btn text-white">
-                                                {{ $t('common.sign_in') }}
-                                            </button>
-                                            <span v-html="$t('login.note')" />
-                                        </div>
-                                    </form>
-                                </v-card-text>
-                            </div>
-                        </form>
-                    </div>
-                </v-card>
-            </v-col>
-        </v-row>
-    </section>
+    <AuthPanel labelledby="sign-in-heading">
+        <template #intro>
+            <h1 class="heading" v-html="$t('login.welcomeback')" />
+            <p>{{ $t('login.message') }}</p>
+        </template>
+        <template #aside>
+            <div class="p-login_demo">
+                <p>{{ $t('login.demoaccount') }}</p>
+                <dl>
+                    <dt>{{ $t('common.sitekey') }}</dt>
+                    <dd>dev-nuxt-auth</dd>
+                    <dt>{{ $t('common.id') }}</dt>
+                    <dd>demo@kuroco-mail.app</dd>
+                    <dt>{{ $t('common.password') }}</dt>
+                    <dd>demo0512</dd>
+                </dl>
+            </div>
+            <p class="p-login_secondary">
+                {{ $t('common.no_account') }}
+                <NuxtLinkLocale to="/signup/">{{ $t('signup.title') }}</NuxtLinkLocale>
+            </p>
+        </template>
+        <h2 id="sign-in-heading">{{ $t('common.sign_in') }}</h2>
+        <form @submit.prevent="handleLogin">
+            <v-text-field
+                v-model="sitekey"
+                :label="$t('login.site_key')"
+                variant="outlined"
+                density="comfortable"
+                color="#1777ca"
+                hide-details="auto"
+                autocomplete="off"
+                :disabled="loading"
+                required
+            />
+            <v-text-field
+                v-model="formData.email"
+                :label="$t('login.email')"
+                type="email"
+                variant="outlined"
+                density="comfortable"
+                color="#1777ca"
+                hide-details="auto"
+                autocomplete="username"
+                :disabled="loading"
+                required
+            />
+            <v-text-field
+                v-model="formData.password"
+                :label="$t('common.password')"
+                :type="showsPassword ? 'text' : 'password'"
+                variant="outlined"
+                density="comfortable"
+                color="#1777ca"
+                hide-details="auto"
+                autocomplete="current-password"
+                :disabled="loading"
+                required
+            >
+                <template #append-inner>
+                    <v-btn
+                        class="c-btn-icon"
+                        :icon="showsPassword ? 'mdi-eye-off' : 'mdi-eye'"
+                        :aria-label="$t('common.password')"
+                        :aria-pressed="showsPassword"
+                        :disabled="loading"
+                        variant="text"
+                        size="small"
+                        type="button"
+                        @click="showsPassword = !showsPassword"
+                    />
+                </template>
+            </v-text-field>
+            <div class="p-login_recovery">
+                <NuxtLinkLocale to="/reminder/">{{ $t('login.forget_password') }}</NuxtLinkLocale>
+            </div>
+            <AppButton type="submit" block :loading="loading" :disabled="loading">
+                {{ $t('common.sign_in') }}
+            </AppButton>
+        </form>
+        <p class="p-login_note" v-html="$t('login.note')" />
+    </AuthPanel>
 </template>
 <script setup>
 const { t } = useI18n();
@@ -70,18 +91,18 @@ const formData = reactive({
     email: '',
     password: ''
 });
-const error = ref(null);
 
 const loading = ref(false);
 const showsPassword = ref(false);
 
 const handleLogin = async () => {
+    if (loading.value) return;
+
     try {
         loading.value = true;
         setSitekey(sitekey.value);
         await login({ ...formData });
     } catch (e) {
-        error.value = e?.data?.errors || [];
         snackbar.add({
             type: 'error',
             text: e?.response?._data?.errors?.[0]?.message || t('slackbar.login_fail')

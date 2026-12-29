@@ -1,71 +1,92 @@
-header {
-    background-color: inherit !important;
-    border-bottom: none !important;
-    //border-bottom: 1px solid rgba(255,255,255, 0.1) !important;
-    box-shadow: none !important;
-
-    @at-root .p-dashboard & {
-        background-color: $color_main !important;
-    }
-
-    // for i18n select input
-    .v-input {
-        &__control {
-            .v-input__slot {
-                margin: 0;
-            }
-            .v-text-field__details {
-                display: none;
-            }
-        }
-    }
-}
-
 .l-header {
     &_toolbar {
-        background-color: #1777ca;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+        &--guest {
+            border-bottom: 0;
+        }
+
+        .v-toolbar__content {
+            gap: 16px;
+            padding-inline: 24px;
+        }
     }
+
+    &_brand {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        border-radius: 4px;
+
+        img {
+            display: block;
+            width: 116px;
+            height: auto;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 5px;
+        }
+    }
+
+    &_menu,
     &_logout {
-        background: #0c61ab;
-        border-radius: 0 !important;
-        padding: 10px 30px;
-    }
-    &_user {
-        text-align: right;
-        font-size: 0.9em;
-        padding-right: 20px;
-        margin-right: 20px;
+        flex: 0 0 auto;
+        margin: 0;
         color: #fff;
-        border-right: 1px solid rgba(0, 0, 0, 0.3);
+    }
 
-        @include md {
-            font-size: 1rem !important;
+    &_user {
+        max-width: 240px;
+        overflow: hidden;
+        color: #d3dfeb;
+        font-size: 0.875rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &_lang {
+        flex: 0 0 132px;
+        width: 132px;
+        min-width: 0;
+
+        .v-field {
+            border-radius: 4px;
+            font-size: 0.875rem;
         }
     }
-    &_lang {
-        display: inline-block;
-        max-width: max-content;
 
-        & .v-input {
-            padding-top: 20px;
-            font-size: 0.9rem;
+    @media screen and (max-width: 599.98px) {
+        &_toolbar .v-toolbar__content {
+            gap: 8px;
+            padding-inline: 12px;
         }
-        & .v-icon.v-icon {
-            font-size: 1.2em;
+
+        &_brand img {
+            width: 80px;
         }
-        & .v-text-field > .v-input__control > .v-input__slot::before {
-            border-style: none;
+
+        &_menu,
+        &_logout {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
         }
-        & .custom.v-text-field > .v-input__control > .v-input__slot::after {
-            border-style: none;
+
+        &_user {
+            display: none;
         }
-        & .v-select__selection--comma {
-            //padding-bottom: 1px;
+    }
+
+    @media screen and (max-width: 359.98px) {
+        &_toolbar .v-toolbar__content {
+            gap: 4px;
+            padding-inline: 8px;
         }
-        @at-root .p-login & {
-            margin-right: 15px;
-            padding-right: 15px;
-            max-width: max-content;
+
+        &_brand img {
+            width: 64px;
         }
     }
 }

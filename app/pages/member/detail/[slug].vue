@@ -56,11 +56,10 @@
                         </v-col>
                     </v-row>
                 </v-col>
-                <div class="text-center col text-white">
-                    <button type="submit" class="c-btn c-btn_dark c-btn_icon" @click="() => $router.go(-1)">
+                <div class="text-center col mt-6 mb-4">
+                    <AppButton secondary prepend-icon="mdi-arrow-left" @click="$router.go(-1)">
                         {{ $t('common.back') }}
-                        <v-icon class="icon c-text_white pr-2"> mdi-undo-variant </v-icon>
-                    </button>
+                    </AppButton>
                 </div>
             </div>
         </PageLoading>
@@ -68,7 +67,6 @@
 </template>
 <script setup>
 const loading = ref(true);
-const { authUser } = useAuth();
 const { t } = useI18n();
 const snackbar = useSnackbar();
 const route = useRoute();

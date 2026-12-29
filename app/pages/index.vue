@@ -14,10 +14,9 @@
                 <TopicsGrid :topics="topicsList" />
 
                 <div class="text-center py-5 mt-4 text-white">
-                    <NuxtLinkLocale to="/topics_list/" class="c-btn c-btn_main c-btn_md c-btn_icon">
+                    <AppButton to="/topics_list/" append-icon="mdi-arrow-right">
                         {{ $t('top.more_articles') }}
-                        <v-icon dark right class="icon"> mdi-arrow-right-drop-circle </v-icon>
-                    </NuxtLinkLocale>
+                    </AppButton>
                 </div>
 
                 <h1 class="text-left mt-5 pt-4">
@@ -27,10 +26,9 @@
                 <TopicsList :topics="favouriteList" />
 
                 <div class="text-center py-5 text-white">
-                    <NuxtLinkLocale to="/favourite/" class="c-btn c-btn_main c-btn_md c-btn_icon">
+                    <AppButton to="/favourite/" append-icon="mdi-arrow-right">
                         {{ $t('top.more_starred') }}
-                        <v-icon dark right class="icon"> mdi-arrow-right-drop-circle </v-icon>
-                    </NuxtLinkLocale>
+                    </AppButton>
                 </div>
             </div>
         </PageLoading>

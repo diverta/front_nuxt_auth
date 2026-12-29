@@ -1,72 +1,119 @@
-.c-btn {
-    font-weight: bold;
-    font-size: 1.2em;
-    transition:
-        background-color 0.3s,
-        color 0.3s;
-    padding: 15px 40px;
-    border-radius: 24px;
-    color: #fff;
+// Shared geometry for Vuetify actions and FormKit's native submit buttons.
+.c-btn,
+button.formkit-input[type='submit'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    height: auto;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+    text-decoration: none;
     cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        box-shadow 150ms ease;
 
-    &[disabled='disabled'] {
-        background: #ccc;
-        cursor: not-allowed;
-        &:hover {
-            background: #ccc;
-            color: #fff;
-            border: 1px solid #ccc;
-        }
-    }
     &:hover {
         text-decoration: none;
     }
-    &_sm {
-        padding: 5px 15px;
-        font-size: 0.7em;
-    }
-    &_md {
-        padding: 10px 30px;
-        font-size: 1em;
-    }
-    &_main {
-        background: $color_main;
-        border: 1px solid #fff;
 
-        &:hover {
-            background: #fff;
-            color: $color_main;
-            border: 1px solid $color_main;
-
-            & .icon {
-                color: $color_main !important;
-            }
-        }
-        &.c-btn_disable {
-            &:hover {
-                cursor: inherit;
-                background: $color_main;
-                border: 1px solid #fff;
-                color: #fff;
-            }
-        }
+    &:focus-visible {
+        outline: 3px solid $color_main;
+        outline-offset: 3px;
     }
-    &_dark {
-        color: #fff !important;
-        background: $color_main_dark;
-        border: 1px solid $color_main_dark;
+}
 
-        &:hover {
-            background: #fff;
-            color: $color_main_dark !important;
+// Native FormKit buttons keep their own validation, loading, and submit logic.
+button.formkit-input[type='submit'] {
+    width: auto;
+    min-width: 128px;
+    justify-self: center;
+    margin: 0;
+    border: 1px solid $color_main_dark;
+    background: $color_main_dark;
+    color: #fff;
 
-            & .icon {
-                color: $color_main_dark !important;
-            }
-        }
+    &:not(:disabled):hover {
+        background: #21466b;
+        border-color: #21466b;
+        box-shadow: 0 4px 12px rgba(21, 46, 77, 0.24);
     }
-    &_icon {
-        padding-right: 10px;
-        padding-left: 20px;
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}
+
+.c-btn--primary {
+    background: $color_main_dark;
+    color: #fff !important;
+
+    &:not(.v-btn--disabled):not(.v-btn--loading):hover {
+        background: #21466b;
+        box-shadow: 0 4px 12px rgba(21, 46, 77, 0.24);
+    }
+}
+
+.c-btn--secondary {
+    border-color: #9aafc3;
+    background: #fff;
+    color: $color_main_dark !important;
+
+    &:not(.v-btn--disabled):not(.v-btn--loading):hover {
+        border-color: $color_main;
+        background: #e4edf6;
+        box-shadow: 0 2px 8px rgba(21, 46, 77, 0.16);
+    }
+}
+
+// Preserve styling for action links supplied inside article HTML.
+a.c-btn:not(.v-btn) {
+    background: $color_main_dark;
+    color: #fff;
+}
+
+.c-btn-icon,
+.l-header_menu,
+.l-header_logout {
+    border-radius: 4px;
+
+    &:focus-visible {
+        outline: 3px solid $color_main;
+        outline-offset: 3px;
+    }
+}
+
+.l-header_toolbar .v-btn:focus-visible {
+    outline-color: #fff;
+}
+
+.c-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border: 1px solid #d8e2ed;
+    border-radius: 4px;
+    background: #edf3f9;
+    color: $color_main_dark;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c-btn,
+    button.formkit-input[type='submit'] {
+        transition: none;
     }
 }

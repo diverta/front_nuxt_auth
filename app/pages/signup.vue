@@ -1,35 +1,35 @@
 <template>
     <ClientOnly>
-        <div class="l-content_maxWidth-sm mb-5 pb-5">
-            <v-progress-linear :active="loading" :indeterminate="loading" absolute top color="orange white-4" />
-            <div class="v-stepper c-form_wrap bg-white">
-                <v-container fluid>
-                    <div class="l-content_heading">
-                        <h1>{{ $t('signup.title') }}</h1>
-                        <h4 class="slogan">
-                            {{ $t('signup.text') }}
-                        </h4>
-                    </div>
+        <AuthPanel class="p-login_content--registration" labelledby="signup-heading">
+            <template #intro>
+                <h1 class="heading">{{ $t('signup.welcome_title') }}</h1>
+                <p>{{ $t('signup.welcome_message') }}</p>
+                <div class="p-login_actions">
+                    {{ $t('signup.already_have_account') }}
+                    <NuxtLinkLocale to="/">{{ $t('common.sign_in') }}</NuxtLinkLocale>
+                </div>
+            </template>
 
-                    <ProfileForm @submit="handleSubmit">
-                        <template #headInput>
-                            <FormKit
-                                v-model="sitekey"
-                                name="sitekey"
-                                :label="$t('login.site_key')"
-                                type="text"
-                                :classes="{ outer: 'signup-form_elm-sitekey' }"
-                                validation="required|length:0,100"
-                                :validation-messages="{
-                                    required: $t('verify.required_field'),
-                                    length: $t('verify.text_maximum')
-                                }"
-                            />
-                        </template>
-                    </ProfileForm>
-                </v-container>
-            </div>
-        </div>
+            <h2 id="signup-heading">{{ $t('signup.title') }}</h2>
+            <p class="p-login_description">{{ $t('signup.text') }}</p>
+            <v-progress-linear v-if="loading" indeterminate color="#1777ca" :aria-label="$t('common.loading')" />
+            <ProfileForm :disabled="loading" @submit="handleSubmit">
+                <template #headInput>
+                    <FormKit
+                        v-model="sitekey"
+                        name="sitekey"
+                        :label="$t('login.site_key')"
+                        type="text"
+                        :classes="{ outer: 'signup-form_elm-sitekey' }"
+                        validation="required|length:0,100"
+                        :validation-messages="{
+                            required: $t('verify.required_field'),
+                            length: $t('verify.text_maximum')
+                        }"
+                    />
+                </template>
+            </ProfileForm>
+        </AuthPanel>
     </ClientOnly>
 </template>
 <script setup>
@@ -40,6 +40,7 @@ const loading = ref(false);
 const sitekey = ref(apiDomain.sitekey);
 
 const handleSubmit = async (formValues) => {
+    if (loading.value) return;
     loading.value = true;
     setSitekey(sitekey.value);
     try {
@@ -59,16 +60,3 @@ const handleSubmit = async (formValues) => {
     }
 };
 </script>
-
-<style lang="scss">
-.signup-form {
-    @media screen and (min-width: 769px) {
-        &_elm {
-            &-sitekey {
-                grid-row: 1;
-                grid-column: 1 / 3;
-            }
-        }
-    }
-}
-</style>

@@ -4,7 +4,7 @@
             <section>
                 <div>
                     <v-btn-toggle v-model="text" class="c-navi_filter" group>
-                        <v-btn value="0" @click="changeCategoryAll"> ALL </v-btn>
+                        <v-btn value="0" @click="changeCategoryAll">{{ $t('common.all') }}</v-btn>
                         <v-btn v-for="item in categories" :key="item.key" :value="item.key" @click="() => changeCategory(item)">
                             {{ item.value }}
                         </v-btn>
